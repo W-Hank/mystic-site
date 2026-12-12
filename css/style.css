@@ -2156,3 +2156,24 @@ html[data-theme="light"] .adytable tr.hit td{background:rgba(138,100,40,.06)}
 /* 文献出处 */
 .srcline{margin:10px 0 0;font-size:11.5px;line-height:1.7;color:var(--dim2);letter-spacing:.02em}
 html[data-theme="light"] .srcline{color:#6f6552}
+
+/* motion-m1：玄学站的动效。慢、轻，不能抢牌的注意力 */
+@keyframes m1fade{from{opacity:0}to{opacity:1}}
+@keyframes m1deal{
+  from{opacity:0;transform:translateY(10px) rotate(-1.5deg) scale(.985)}
+  to{opacity:1;transform:none}
+}
+@keyframes m1glow{
+  0%{box-shadow:0 0 0 rgba(214,178,110,0)}
+  50%{box-shadow:0 0 26px rgba(214,178,110,.28)}
+  100%{box-shadow:0 0 0 rgba(214,178,110,0)}
+}
+
+body{animation:m1fade .28s ease-out}
+.cardface{animation:m1deal .34s cubic-bezier(.2,.9,.3,1.02) both}
+.cardread{animation:m1deal .4s .06s cubic-bezier(.2,.9,.3,1.02) both}
+.hecard{animation:m1deal .36s cubic-bezier(.2,.9,.3,1.02) both}
+
+@media (prefers-reduced-motion: reduce){
+  body,.cardface,.cardread,.hecard{animation:none}
+}

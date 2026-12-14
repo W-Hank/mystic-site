@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://w-hank.github.io/mystic-site/sitemap.xml
